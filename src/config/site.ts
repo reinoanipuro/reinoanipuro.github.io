@@ -8,6 +8,7 @@
 export const site = {
   name: 'Reino Anipuro',
   tagline: 'Data Engineering & AI student',
+  location: 'Turku, Finland',
   /** One-liner used in <meta description> and the home hero. TODO: replace with your own wording. */
   description:
     'Data Engineering & AI student at Turku University of Applied Sciences, working part-time at Crosskey and aiming to specialize in AI/ML.',
@@ -22,8 +23,7 @@ export const site = {
 
   links: {
     github: 'https://github.com/reinoanipuro',
-    /** TODO: e.g. 'https://www.linkedin.com/in/your-handle/' */
-    linkedin: null as string | null,
+    linkedin: 'https://www.linkedin.com/in/reino-anipuro-843721258/' as string | null,
     /** TODO: the address you want recruiters to use. Consider a contact-only address (it's public). */
     email: null as string | null,
     /** TODO: put your PDF at public/cv/ and set e.g. '/cv/Reino-Anipuro-CV.pdf' */
