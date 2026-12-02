@@ -38,6 +38,8 @@ const projects = defineCollection({
       /** GitHub repository. Optional, since a school repo may be private. */
       repo: z.url().optional(),
       demo: z.url().optional(),
+      /** Link to a demo video (e.g. YouTube). Shown as a "Demo video" link on the card. */
+      video: z.url().optional(),
       date: month,
       featured: z.boolean().default(false),
       /** `draft: true` hides the project from the site. */

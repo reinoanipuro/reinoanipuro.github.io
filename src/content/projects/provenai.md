@@ -4,6 +4,13 @@ description: 'Checks ship design documents against regulations: finds the values
 category: hackathon
 tags: ['Python', 'TypeScript', 'RAG', 'LLM', 'Ollama']
 repo: https://github.com/reinoanipuro/ProvenAI
+video: https://www.youtube.com/watch?v=fnAIVFqQXEs
+images:
+  - src: ../../assets/projects/provenai-result.png
+    alt: 'ProvenAI result page: a design document with a highlighted door width of 760 mm next to a fix note saying it is 55 mm below the 815 mm minimum in ADA 404.2.3'
+  - src: ../../assets/projects/provenai-regulation-page.png
+    alt: 'The regulation page ADA 404.2.3 Clear Width with the sentence requiring a clear door width of 815 mm highlighted'
+imageFit: contain
 date: '2026-11'
 featured: true
 ---

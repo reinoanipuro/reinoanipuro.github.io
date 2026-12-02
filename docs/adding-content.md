@@ -27,6 +27,8 @@ images: # one or more; several turn the card into a swipeable gallery
     alt: 'Dashboard showing weekly error per store'
 repo: https://github.com/reinoanipuro/sales-forecast # optional
 demo: https://example.com/demo # optional
+video: https://www.youtube.com/watch?v=XXXX # optional, shown as a "Demo video" link
+imageFit: contain # optional: cover (default, crops to 16:9) or contain (whole image, for charts / phone screenshots)
 date: '2025-04'
 featured: true # shown on the home page (max 3, newest first)
 # draft: true      # hides it from the site

@@ -1,9 +1,13 @@
 ---
-title: Oispa Rapeää Kalaa
+title: Oispa Rapeaa Kalaa
 description: "Team project by Turku UAS students that shows which of the school's restaurants serve crispy fish today. The menu is parsed from an RSS feed and the site updates automatically."
 category: school
 tags: ['Python', 'JavaScript', 'HTML', 'CSS', 'GitHub Actions', 'Teamwork']
 repo: https://github.com/reinoanipuro/OispaRapeaaKalaa
+images:
+  - src: ../../assets/projects/oispa-rapeaa-kalaa-app.png
+    alt: "Phone screenshot of the app: a green screen saying KYLLÄ! (yes) with the cartoon character Crispy, and a list of today's restaurant menu items below"
+imageFit: contain
 date: '2024-11'
 ---
 

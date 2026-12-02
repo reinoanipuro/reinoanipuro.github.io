@@ -7,10 +7,6 @@ repo: https://github.com/reinoanipuro/AI-in-Finance-Metropolia
 images:
   - src: ../../assets/projects/ai-finance-arima-forecast.png
     alt: 'Line chart of an ARIMA(2,1,2) forecast for the S&P 500 index, with observed, fitted, test and future forecast lines and a 95% confidence interval'
-  - src: ../../assets/projects/ai-finance-lstm-forecast.png
-    alt: 'Line chart comparing actual S&P 500 test values with LSTM predictions and a 30-step future forecast'
-  - src: ../../assets/projects/ai-finance-lstm-learning-curve.png
-    alt: 'Learning curve of the LSTM forecasting model'
 imageFit: contain
 date: '2026-10'
 featured: true
