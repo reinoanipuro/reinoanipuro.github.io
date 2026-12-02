@@ -4,7 +4,9 @@ import Layout from '../layouts/Layout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ButtonLink from '../components/ButtonLink.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import { Image } from 'astro:assets';
 import { site } from '../config/site';
+import { portrait } from '../lib/portrait';
 
 const featured = (await getCollection('projects', ({ data }) => data.featured && !data.draft))
   .sort((a, b) => b.data.date.localeCompare(a.data.date))
@@ -12,23 +14,35 @@ const featured = (await getCollection('projects', ({ data }) => data.featured &&
 ---
 
 <Layout>
-  <section class="from-accent/15 via-sage/10 to-lilac/15 -mx-6 rounded-2xl bg-gradient-to-br px-6 py-14 sm:mx-0 sm:px-12 sm:py-20">
-    <p class="text-accent text-sm font-medium tracking-wide uppercase">{site.tagline}</p>
-    <h1 class="text-fg mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-      Hi, I'm {site.name}.
-    </h1>
-    <p class="text-muted mt-5 max-w-2xl text-lg">{site.description}</p>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <ButtonLink href="/projects/">View projects</ButtonLink>
-      <ButtonLink href="/contact/" variant="secondary">
-        Get in touch
-      </ButtonLink>
-      {site.links.cv && (
-        <ButtonLink href={site.links.cv} variant="secondary" download>
-          Download CV
+  <section class="from-accent/15 via-sage/10 to-lilac/15 -mx-6 flex flex-col-reverse gap-8 rounded-2xl bg-gradient-to-br px-6 py-14 sm:mx-0 sm:flex-row sm:items-center sm:justify-between sm:px-12 sm:py-20">
+    <div>
+      <p class="text-accent text-sm font-medium tracking-wide uppercase">{site.tagline}</p>
+      <h1 class="text-fg mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
+        Hi, I'm {site.name}.
+      </h1>
+      <p class="text-muted mt-5 max-w-2xl text-lg">{site.description}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <ButtonLink href="/projects/">View projects</ButtonLink>
+        <ButtonLink href="/contact/" variant="secondary">
+          Get in touch
         </ButtonLink>
-      )}
+        {site.links.cv && (
+          <ButtonLink href={site.links.cv} variant="secondary" download>
+            Download CV
+          </ButtonLink>
+        )}
+      </div>
     </div>
+    {portrait && (
+      <Image
+        src={portrait}
+        alt={`Portrait of ${site.name}`}
+        width={400}
+        height={400}
+        loading="eager"
+        class="ring-surface size-36 shrink-0 rounded-full object-cover shadow-lg ring-4 sm:size-52"
+      />
+    )}
   </section>
 
   {featured.length > 0 && (

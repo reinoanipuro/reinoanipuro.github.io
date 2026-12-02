@@ -3,7 +3,9 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import PlaceholderBadge from '../components/PlaceholderBadge.astro';
+import { Image } from 'astro:assets';
 import { site } from '../config/site';
+import { portrait } from '../lib/portrait';
 
 const sports = (await getCollection('sports')).sort((a, b) => b.data.from - a.data.from);
 ---
@@ -11,16 +13,27 @@ const sports = (await getCollection('sports')).sort((a, b) => b.data.from - a.da
 <Layout title="About" description={`About ${site.name}: background, interests and sports.`}>
   <SectionHeading title="About me" />
 
-  <section class="max-w-2xl space-y-4 text-lg">
-    <!-- TODO: replace with your own bio (2–3 short paragraphs: who you are, what you're aiming for, what drives you). -->
-    <p>
-      I'm {site.name}, a Data Engineering &amp; AI student at Turku University of Applied Sciences.
-      I work part-time at Crosskey and want to specialize in AI and machine learning.
-    </p>
-    <p class="text-muted">
-      <PlaceholderBadge /> TODO: replace this text with your own story: what got you into data and
-      AI, what you're working on now, and what you're looking for next.
-    </p>
+  <section class="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
+    <div class="max-w-2xl space-y-4 text-lg">
+      <!-- TODO: replace with your own bio (2–3 short paragraphs: who you are, what you're aiming for, what drives you). -->
+      <p>
+        I'm {site.name}, a Data Engineering &amp; AI student at Turku University of Applied
+        Sciences. I work part-time at Crosskey and want to specialize in AI and machine learning.
+      </p>
+      <p class="text-muted">
+        <PlaceholderBadge /> TODO: replace this text with your own story: what got you into data and
+        AI, what you're working on now, and what you're looking for next.
+      </p>
+    </div>
+    {portrait && (
+      <Image
+        src={portrait}
+        alt={`Portrait of ${site.name}`}
+        width={400}
+        height={400}
+        class="size-40 shrink-0 rounded-2xl object-cover shadow-lg sm:size-52"
+      />
+    )}
   </section>
 
   <section class="mt-16" aria-labelledby="sports-heading">

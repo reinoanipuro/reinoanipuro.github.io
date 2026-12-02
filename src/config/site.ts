@@ -24,8 +24,7 @@ export const site = {
   links: {
     github: 'https://github.com/reinoanipuro',
     linkedin: 'https://www.linkedin.com/in/reino-anipuro-843721258/' as string | null,
-    /** TODO: the address you want recruiters to use. Consider a contact-only address (it's public). */
-    email: null as string | null,
+    email: 'reino.anipuro04@gmail.com' as string | null,
     /** TODO: put your PDF at public/cv/ and set e.g. '/cv/Reino-Anipuro-CV.pdf' */
     cv: null as string | null,
   },
