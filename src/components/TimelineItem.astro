@@ -12,11 +12,8 @@ interface Props {
   periodLabel?: string;
   location?: string;
   summary: string;
-  badge?: string;
   placeholder?: boolean;
   status: 'current' | 'upcoming' | 'past';
-  /** Show "Work / Education / Military service" label (used where sections mix kinds). */
-  showKind?: boolean;
 }
 
 const {
@@ -29,17 +26,13 @@ const {
   periodLabel,
   location,
   summary,
-  badge,
   placeholder,
   status,
-  showKind = false,
 } = Astro.props;
 
-const kindLabel = { work: 'Work', education: 'Education', military: 'Military service' }[kind];
 const accent = { work: 'border-l-accent', education: 'border-l-sage', military: 'border-l-lilac' }[
   kind
 ];
-const pill = 'rounded-full px-2 py-0.5 text-xs font-medium';
 ---
 
 <li
@@ -64,13 +57,9 @@ const pill = 'rounded-full px-2 py-0.5 text-xs font-medium';
   </div>
 
   <div>
-    {(showKind || badge || status !== 'past' || placeholder) && (
-      <p class="mb-2 flex flex-wrap items-center gap-1.5">
-        {showKind && <span class={`${pill} bg-accent-soft text-fg`}>{kindLabel}</span>}
-        {badge && <span class={`${pill} bg-accent-soft text-fg`}>{badge}</span>}
-        {status === 'current' && <span class={`${pill} bg-sage/25 text-fg`}>Current</span>}
-        {status === 'upcoming' && <span class={`${pill} bg-lilac/25 text-fg`}>Upcoming</span>}
-        {placeholder && <PlaceholderBadge />}
+    {placeholder && (
+      <p class="mb-2">
+        <PlaceholderBadge />
       </p>
     )}
     <h3 class="text-fg text-lg leading-snug font-semibold">{title}</h3>
