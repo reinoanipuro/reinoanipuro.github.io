@@ -1,7 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { Image } from 'astro:assets';
-import fallbackImage from '../assets/projects/_placeholder.svg';
+import ImageCarousel from './ImageCarousel.astro';
 import PlaceholderBadge from './PlaceholderBadge.astro';
 import { formatMonth } from '../lib/dates';
 
@@ -10,7 +9,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, description, category, tags, image, repo, demo, date, placeholder } = project.data;
+const { title, description, category, tags, images, repo, demo, date, placeholder } = project.data;
 
 const categoryLabel = { school: 'School', hackathon: 'Hackathon', personal: 'Personal' }[category];
 const dot = { school: 'bg-accent', hackathon: 'bg-lilac', personal: 'bg-sage' }[category];
@@ -22,14 +21,7 @@ const dot = { school: 'bg-accent', hackathon: 'bg-lilac', personal: 'bg-sage' }[
   data-category={category}
   data-tags={JSON.stringify(tags)}
 >
-  <Image
-    src={image?.src ?? fallbackImage}
-    alt={image?.alt ?? ''}
-    width={640}
-    height={360}
-    loading="lazy"
-    class="aspect-video w-full object-cover"
-  />
+  <ImageCarousel images={images} title={title} />
   <div class="flex flex-1 flex-col gap-3 p-5">
     <p class="text-muted flex items-center gap-2 text-xs font-medium tracking-wide uppercase">
       <span class={`inline-block size-2 rounded-full ${dot}`} aria-hidden="true"></span>

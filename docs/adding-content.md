@@ -20,9 +20,11 @@ title: 'Sales forecasting with LSTM'
 description: 'Forecasted weekly sales for a retailer; cut error by 18% vs. the baseline.'
 category: school # school | hackathon | personal
 tags: ['Python', 'PyTorch']
-image:
-  src: ../../assets/projects/sales-forecast.png # see "Project images" below
-  alt: 'Line chart comparing forecast with actual sales'
+images: # one or more; several turn the card into a swipeable gallery
+  - src: ../../assets/projects/sales-forecast-1.png # see "Project images" below
+    alt: 'Line chart comparing forecast with actual sales'
+  - src: ../../assets/projects/sales-forecast-2.png
+    alt: 'Dashboard showing weekly error per store'
 repo: https://github.com/reinoanipuro/sales-forecast # optional
 demo: https://example.com/demo # optional
 date: '2025-04'
@@ -36,12 +38,14 @@ Optional longer write-up. Not shown on the card; also useful as chatbot knowledg
 ### Project images
 
 Put screenshots in **`src/assets/projects/`**, named after the project
-(`sales-forecast.png`). Astro optimizes them (resizes, converts to WebP/AVIF) at build time.
+(`sales-forecast-1.png`, `sales-forecast-2.png`). The first image is the cover. With more
+than one image the card becomes a gallery: swipe on touch devices, arrow buttons or the
+keyboard elsewhere. Astro optimizes them (resizes, converts to WebP/AVIF) at build time.
 
 - Recommended: **16:9, about 1280×720** or larger. Cards crop to 16:9.
 - Formats: PNG, JPG, WebP, SVG.
 - Always give meaningful `alt` text describing what the image shows.
-- No image? Leave out `image` and a neutral gradient is used instead.
+- No images? Leave out `images` and a neutral gradient is used instead.
 - Files starting with `_` (like `_placeholder.svg`) are reserved for the site itself.
 
 ## Experience (work)

@@ -27,8 +27,12 @@ const projects = defineCollection({
       description: z.string().max(240),
       category: z.enum(['school', 'hackathon', 'personal']),
       tags: z.array(z.string()).default([]),
-      /** Screenshot in src/assets/projects/. Optional; a generic placeholder is shown if omitted. */
-      image: z.object({ src: image(), alt: z.string().min(1) }).optional(),
+      /**
+       * Screenshots in src/assets/projects/. One or many: with several, the card becomes a
+       * swipeable gallery. The first image is the cover. Optional; a generic placeholder is
+       * shown if omitted.
+       */
+      images: z.array(z.object({ src: image(), alt: z.string().min(1) })).default([]),
       /** GitHub repository. Optional, since a school repo may be private. */
       repo: z.url().optional(),
       demo: z.url().optional(),
