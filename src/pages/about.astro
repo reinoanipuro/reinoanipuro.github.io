@@ -7,7 +7,9 @@ import { Image } from 'astro:assets';
 import { site } from '../config/site';
 import { portrait } from '../lib/portrait';
 
-const sports = (await getCollection('sports')).sort((a, b) => b.data.from - a.data.from);
+const sports = (await getCollection('sports')).sort(
+  (a, b) => (b.data.from ?? 0) - (a.data.from ?? 0),
+);
 ---
 
 <Layout title="About" description={`About ${site.name}: background, interests and sports.`}>
@@ -15,14 +17,21 @@ const sports = (await getCollection('sports')).sort((a, b) => b.data.from - a.da
 
   <section class="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
     <div class="max-w-2xl space-y-4 text-lg">
-      <!-- TODO: replace with your own bio (2–3 short paragraphs: who you are, what you're aiming for, what drives you). -->
       <p>
-        I'm {site.name}, a Data Engineering &amp; AI student at Turku University of Applied
-        Sciences. I work part-time at Crosskey and want to specialize in AI and machine learning.
+        I'm {site.name}, a Bachelor of Engineering student in Information and Communications
+        Technology at Turku University of Applied Sciences, specializing in Data Engineering &amp;
+        AI. Since January 2023 I have worked as an Application Developer Trainee at Crosskey.
+      </p>
+      <p>
+        I want to specialize in AI and machine learning. At Crosskey I contribute to an AI project
+        researching agentic AI and comparing the efficiency and accuracy of different LLMs, and in
+        my own projects I have built everything from a RAG-based compliance checker to ETL pipelines
+        and time-series forecasts.
       </p>
       <p class="text-muted">
-        <PlaceholderBadge /> TODO: replace this text with your own story: what got you into data and
-        AI, what you're working on now, and what you're looking for next.
+        I completed my Finnish military service in 2023–2024 as a Combat Information Center officer
+        and graduated as a Sub-Lieutenant, the highest conscript rank. Outside work I play ice
+        hockey.
       </p>
     </div>
     {portrait && (
@@ -36,18 +45,39 @@ const sports = (await getCollection('sports')).sort((a, b) => b.data.from - a.da
     )}
   </section>
 
+  <section class="mt-16" aria-labelledby="skills-heading">
+    <h2 id="skills-heading" class="text-fg text-2xl font-semibold tracking-tight">
+      Skills
+    </h2>
+    <dl class="mt-6 grid gap-6 sm:grid-cols-2">
+      {site.skills.map((group) => (
+        <div class="border-line bg-surface rounded-xl border p-5">
+          <dt class="text-fg font-semibold">{group.label}</dt>
+          <dd class="mt-3">
+            <ul class="flex flex-wrap gap-1.5">
+              {group.items.map((item) => (
+                <li class="bg-accent-soft text-fg rounded-md px-2 py-0.5 text-sm">{item}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
   <section class="mt-16" aria-labelledby="sports-heading">
     <h2 id="sports-heading" class="text-fg text-2xl font-semibold tracking-tight">
       Sports
     </h2>
     <p class="text-muted mt-2 max-w-2xl">
-      Sport has been a big part of my life outside of work and studies.
+      Sport is a big part of my life outside of work and studies.
     </p>
     <ul class="mt-6 grid gap-6 sm:grid-cols-2">
       {sports.map(({ data }) => (
         <li class="border-line bg-surface rounded-xl border p-5">
           <p class="text-muted text-xs font-medium tracking-wide uppercase">
-            {data.level} · {data.from}–{data.to ?? 'present'}{' '}
+            {data.level}
+            {data.from && ` · ${data.from}–${data.to ?? 'present'}`}{' '}
             {data.placeholder && <PlaceholderBadge />}
           </p>
           <h3 class="text-fg mt-2 text-lg font-semibold">{data.sport}</h3>

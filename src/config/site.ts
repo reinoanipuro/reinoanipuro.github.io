@@ -9,9 +9,9 @@ export const site = {
   name: 'Reino Anipuro',
   tagline: 'Data Engineering & AI student',
   location: 'Turku, Finland',
-  /** One-liner used in <meta description> and the home hero. TODO: replace with your own wording. */
+  /** One-liner used in <meta description> and the home hero. */
   description:
-    'Data Engineering & AI student at Turku University of Applied Sciences, working part-time at Crosskey and aiming to specialize in AI/ML.',
+    'Data Engineering & AI student at Turku University of Applied Sciences and Application Developer Trainee at Crosskey, aiming to specialize in AI and machine learning.',
   url: 'https://reinoanipuro.github.io',
   locale: 'en',
 
@@ -28,6 +28,33 @@ export const site = {
     /** TODO: put your PDF at public/cv/ and set e.g. '/cv/Reino-Anipuro-CV.pdf' */
     cv: null as string | null,
   },
+
+  /** Skills shown on the About page (and part of the future chatbot's knowledge). */
+  skills: [
+    {
+      label: 'Programming',
+      items: [
+        'Python (Pandas, NumPy, Matplotlib)',
+        'SQL (PostgreSQL)',
+        'ETL pipelines',
+        'Docker',
+        'Git',
+        'PowerShell',
+      ],
+    },
+    {
+      label: 'AI & ML',
+      items: ['Scikit-learn', 'Data preprocessing', 'RAG / LLMs', 'Agentic AI'],
+    },
+    {
+      label: 'Systems',
+      items: ['Linux / Bash', 'Database design', 'API development', 'Microsoft Dynamics CRM'],
+    },
+    {
+      label: 'Languages',
+      items: ['Finnish (native)', 'English (fluent)', 'Swedish (professional)'],
+    },
+  ],
 
   nav: [
     { label: 'Home', href: '/' },

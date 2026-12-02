@@ -59,6 +59,8 @@ const experience = defineCollection({
     start: month,
     /** Omit for a current position. */
     end: month.optional(),
+    /** Free-text period shown instead of start–end, e.g. "Summers 2019–2020". `start` is still used for sorting. */
+    periodLabel: z.string().optional(),
     location: z.string().optional(),
     url: z.url().optional(),
     summary: z.string(),
@@ -124,8 +126,8 @@ const sports = defineCollection({
     sport: z.string(),
     /** e.g. "Competitive", "Club level", "Recreational". */
     level: z.string(),
-    /** Years, e.g. 2012. Omit `to` if you still do it. */
-    from: z.number().int(),
+    /** Years, e.g. 2012. Both are optional; omit `to` if you still do it. */
+    from: z.number().int().optional(),
     to: z.number().int().optional(),
     summary: z.string(),
     achievements: z.array(z.string()).default([]),
