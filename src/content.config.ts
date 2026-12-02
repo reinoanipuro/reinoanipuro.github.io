@@ -107,7 +107,8 @@ const certificates = defineCollection({
   schema: z.object({
     title: z.string(),
     issuer: z.string(),
-    date: month,
+    /** Optional: month the credential was earned. Omit if unknown. */
+    date: month.optional(),
     /** Link to the online credential (Credly, Coursera, ...). */
     credentialUrl: z.url().optional(),
     /** Path to a PDF you placed in public/certificates/, e.g. "/certificates/aws-cloud-practitioner.pdf". */

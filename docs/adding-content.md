@@ -73,7 +73,7 @@ Work, education and military entries are merged into one timeline on `/experienc
 
 ## Certificates
 
-`src/content/certificates/*.md`: `title`, `issuer`, `date`, `skills`, and either/both of:
+`src/content/certificates/*.md`: `title`, `issuer`, `date` (optional), `skills`, and either/both of:
 
 - `credentialUrl`: link to the online credential, or
 - `pdf`: put the file in `public/certificates/` and reference it as
