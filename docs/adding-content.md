@@ -60,8 +60,8 @@ keyboard elsewhere. Astro optimizes them (resizes, converts to WebP/AVIF) at bui
 ## Education
 
 `src/content/education/*.md`: `institution`, `title`, `kind` (`degree | exchange | course`),
-`start`, `end`, `location`, `summary`. Future start dates automatically get an "Upcoming" tag
-(evaluated at build time).
+`start`, `end`, `location`, `summary`. Entries whose start date is in the future appear under
+"Coming up" on the Experience page (evaluated at build time).
 
 ## Military service
 
