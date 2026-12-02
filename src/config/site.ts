@@ -29,6 +29,9 @@ export const site = {
     cv: null as string | null,
   },
 
+  /** Highlighted at the top of the About page's skills section. */
+  topSkills: ['Python', 'SQL', 'Data Engineering', 'AI', 'FinTech', 'Leadership', 'Communication'],
+
   /** Skills shown on the About page (and part of the future chatbot's knowledge). */
   skills: [
     {
@@ -48,6 +51,8 @@ export const site = {
         'Data preprocessing',
         'Data visualization (Matplotlib)',
         'Web scraping',
+        'Big data engineering',
+        'Data analytics',
       ],
     },
     {
@@ -64,6 +69,9 @@ export const site = {
         'Local LLMs (Ollama)',
         'Agentic AI',
         'Financial risk analysis (VaR)',
+        'Machine learning',
+        'Deep learning',
+        'Statistics & probability',
       ],
     },
     {
@@ -72,6 +80,8 @@ export const site = {
         'Git & GitHub',
         'GitHub Actions',
         'Docker',
+        'DevOps',
+        'Cloud services',
         'Linux',
         'API development',
         'FastAPI',
