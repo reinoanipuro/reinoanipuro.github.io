@@ -11,7 +11,7 @@ export const site = {
   location: 'Turku, Finland',
   /** One-liner used in <meta description> and the home hero. */
   description:
-    'Data Engineering & AI student at Turku University of Applied Sciences and Application Developer Trainee at Crosskey, aiming to specialize in AI and machine learning.',
+    'Data Engineering & AI student at Turku University of Applied Sciences and Application Developer Trainee at Crosskey in FinTech and capital markets, aiming to specialize in AI and machine learning.',
   url: 'https://reinoanipuro.github.io',
   locale: 'en',
 
