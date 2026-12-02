@@ -2,7 +2,7 @@
 title: Weather data ETL pipeline
 description: 'Group project: an ETL pipeline orchestrated with Apache Airflow that processes historical weather data.'
 category: school
-tags: ['Python', 'Airflow', 'ETL', 'Data Engineering']
+tags: ['Python', 'Airflow', 'ETL', 'pandas', 'SQLite', 'Data Engineering', 'Teamwork']
 repo: https://github.com/reinoanipuro/ITDE_group_project
 date: '2025-12'
 featured: true

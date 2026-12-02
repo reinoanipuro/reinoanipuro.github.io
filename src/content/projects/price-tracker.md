@@ -2,7 +2,8 @@
 title: Price tracker
 description: 'Scrapes product prices from several Finnish stores, stores the history, draws charts and sends a Telegram alert when a price drops. Runs daily on GitHub Actions. I created this for myself only'
 category: personal
-tags: ['Python', 'Web scraping', 'Playwright', 'pandas', 'GitHub Actions', 'pytest']
+tags:
+  ['Python', 'Web scraping', 'Playwright', 'pandas', 'GitHub Actions', 'pytest', 'Data Engineering']
 repo: https://github.com/reinoanipuro/python_price_tracker
 date: '2026-01'
 featured: true

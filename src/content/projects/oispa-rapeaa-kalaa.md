@@ -2,7 +2,7 @@
 title: Oispa Rapeaa Kalaa
 description: "Team project by Turku UAS students that shows which of the school's restaurants serve crispy fish today. The menu is parsed from an RSS feed and the site updates automatically."
 category: school
-tags: ['Python', 'JavaScript', 'HTML', 'CSS', 'GitHub Actions', 'Teamwork']
+tags: ['Python', 'JavaScript', 'HTML', 'CSS', 'GitHub Actions', 'RSS', 'Teamwork']
 repo: https://github.com/reinoanipuro/OispaRapeaaKalaa
 images:
   - src: ../../assets/projects/oispa-rapeaa-kalaa-desktop.png
