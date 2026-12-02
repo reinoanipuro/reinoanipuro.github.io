@@ -16,6 +16,7 @@ const {
   tags,
   images,
   imageFit,
+  imagePosition,
   repo,
   demo,
   video,
@@ -33,7 +34,7 @@ const dot = { school: 'bg-accent', hackathon: 'bg-lilac', personal: 'bg-sage' }[
   data-category={category}
   data-tags={JSON.stringify(tags)}
 >
-  <ImageCarousel images={images} title={title} fit={imageFit} />
+  <ImageCarousel images={images} title={title} fit={imageFit} position={imagePosition} />
   <div class="flex flex-1 flex-col gap-3 p-5">
     <p class="text-muted flex items-center gap-2 text-xs font-medium tracking-wide uppercase">
       <span class={`inline-block size-2 rounded-full ${dot}`} aria-hidden="true"></span>

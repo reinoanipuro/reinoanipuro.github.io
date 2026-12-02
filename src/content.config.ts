@@ -35,6 +35,8 @@ const projects = defineCollection({
       images: z.array(z.object({ src: image(), alt: z.string().min(1) })).default([]),
       /** `cover` fills the 16:9 frame (photos, screenshots). `contain` shows the whole image (charts, diagrams). */
       imageFit: z.enum(['cover', 'contain']).default('cover'),
+      /** Which part of the image stays visible when `cover` crops it to 16:9. */
+      imagePosition: z.enum(['top', 'center', 'bottom']).default('center'),
       /** GitHub repository. Optional, since a school repo may be private. */
       repo: z.url().optional(),
       demo: z.url().optional(),

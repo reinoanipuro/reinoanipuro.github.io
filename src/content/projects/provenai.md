@@ -28,4 +28,7 @@ page. It uses a local LLM (Ollama) and a RAG search over the regulations.
 
 Stack: Python backend (checker, RAG), TypeScript web app.
 
-<!-- TODO (owner): add your own role in the team and the result of the hackathon. -->
+Team: three people. I was the main developer, together with one other developer, and a third
+team member covered the non-technical side.
+
+<!-- TODO (owner): add the hackathon result (placement/feedback) and which parts you built yourself. -->

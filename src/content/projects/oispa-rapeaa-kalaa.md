@@ -5,11 +5,9 @@ category: school
 tags: ['Python', 'JavaScript', 'HTML', 'CSS', 'GitHub Actions', 'Teamwork']
 repo: https://github.com/reinoanipuro/OispaRapeaaKalaa
 images:
-  - src: ../../assets/projects/oispa-rapeaa-kalaa-app.png
-    alt: "Phone screenshot of the app: a green screen saying KYLLÄ! (yes) with the cartoon character Crispy, and a list of today's restaurant menu items below"
   - src: ../../assets/projects/oispa-rapeaa-kalaa-desktop.png
     alt: 'Desktop view of the app: a green page saying KYLLÄ!! with the cartoon character Crispy cheering, and a card for the restaurant Assarin Ullakko serving crispy fish pieces'
-imageFit: contain
+imagePosition: top
 date: '2024-11'
 ---
 

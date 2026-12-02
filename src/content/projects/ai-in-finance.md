@@ -4,10 +4,6 @@ description: 'Coursework for the Metropolia elective "AI in Finance": time serie
 category: school
 tags: ['Python', 'Jupyter', 'LSTM', 'ARIMA', 'Transformers', 'Time series']
 repo: https://github.com/reinoanipuro/AI-in-Finance-Metropolia
-images:
-  - src: ../../assets/projects/ai-finance-arima-forecast.png
-    alt: 'Line chart of an ARIMA(2,1,2) forecast for the S&P 500 index, with observed, fitted, test and future forecast lines and a 95% confidence interval'
-imageFit: contain
 date: '2026-10'
 featured: true
 ---

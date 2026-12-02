@@ -7,11 +7,15 @@ interface Props {
   images: { src: ImageMetadata; alt: string }[];
   title: string;
   fit?: 'cover' | 'contain';
+  position?: 'top' | 'center' | 'bottom';
 }
 
-const { images, title, fit = 'cover' } = Astro.props;
+const { images, title, fit = 'cover', position = 'center' } = Astro.props;
+const objectPosition = { top: 'object-top', center: 'object-center', bottom: 'object-bottom' }[
+  position
+];
 const count = images.length;
-const imgClass = `aspect-video w-full ${fit === 'contain' ? 'bg-accent-soft object-contain' : 'object-cover'}`;
+const imgClass = `aspect-video w-full ${fit === 'contain' ? 'bg-accent-soft object-contain' : `object-cover ${objectPosition}`}`;
 ---
 
 {count === 0 && (

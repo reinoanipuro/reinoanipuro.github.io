@@ -28,6 +28,7 @@ images: # one or more; several turn the card into a swipeable gallery
 repo: https://github.com/reinoanipuro/sales-forecast # optional
 demo: https://example.com/demo # optional
 video: https://www.youtube.com/watch?v=XXXX # optional, shown as a "Demo video" link
+imagePosition: top # optional: top | center (default) | bottom; which part stays visible when cover crops
 imageFit: contain # optional: cover (default, crops to 16:9) or contain (whole image, for charts / phone screenshots)
 date: '2025-04'
 featured: true # shown on the home page (max 3, newest first)

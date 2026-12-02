@@ -4,10 +4,6 @@ description: 'Scrapes product prices from several Finnish stores, stores the his
 category: personal
 tags: ['Python', 'Web scraping', 'Playwright', 'pandas', 'GitHub Actions', 'pytest']
 repo: https://github.com/reinoanipuro/python_price_tracker
-images:
-  - src: ../../assets/projects/price-tracker-latest.png
-    alt: 'Bar chart of the latest iPhone price per store, from 799 to 949 euros'
-imageFit: contain
 date: '2026-01'
 featured: true
 ---
