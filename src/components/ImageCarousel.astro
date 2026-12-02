@@ -6,11 +6,12 @@ import fallbackImage from '../assets/projects/_placeholder.svg';
 interface Props {
   images: { src: ImageMetadata; alt: string }[];
   title: string;
+  fit?: 'cover' | 'contain';
 }
 
-const { images, title } = Astro.props;
+const { images, title, fit = 'cover' } = Astro.props;
 const count = images.length;
-const imgClass = 'aspect-video w-full object-cover';
+const imgClass = `aspect-video w-full ${fit === 'contain' ? 'bg-white object-contain' : 'object-cover'}`;
 ---
 
 {count === 0 && (
