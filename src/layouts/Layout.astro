@@ -24,6 +24,9 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.t
     {!site.indexable && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
     <title>{fullTitle}</title>
   </head>
   <body class="bg-canvas text-fg flex min-h-screen flex-col antialiased">

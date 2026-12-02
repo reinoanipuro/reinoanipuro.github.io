@@ -10,5 +10,6 @@ summary: 'Completed my compulsory national service as a Combat Information Cente
 - Led a platoon in high-pressure environments.
 
 **For international readers:** Finland has compulsory military service for adult male citizens
-(women can volunteer). It lasts 165, 255 or 347 days depending on the role, and the longest
-route trains reserve officers and NCOs. A Sub-Lieutenant (_vänrikki_) is a reserve officer.
+(women can volunteer). It lasts 165, 255 or 347 days depending on the role; reserve officer
+training takes the longest, 347 days. A Sub-Lieutenant (_aliluutnantti_) is a reserve officer
+rank in the Finnish Navy.

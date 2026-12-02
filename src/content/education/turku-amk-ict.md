@@ -9,5 +9,5 @@ url: https://www.tuas.fi/en/
 summary: 'Specializing in Data Engineering & AI (DEAI).'
 ---
 
-- Current GPA: 4.25 / 5.
+- Current GPA: 4.4 / 5.
 - Won the Public Award for a Low-Code-No-Code project.

@@ -62,23 +62,74 @@ const items = await Promise.all([
   })),
 ]);
 
-items.sort((a, b) => b.start.localeCompare(a.start));
+const today = new Date().toISOString().slice(0, 7);
+const withStatus = items.map((item) => ({
+  ...item,
+  status: (item.start > today
+    ? 'upcoming'
+    : !item.end || item.end >= today
+      ? 'current'
+      : 'past') as 'current' | 'upcoming' | 'past',
+}));
+
+// Within a section: newest first. In "Now", work comes before studies.
+const kindOrder = { work: 0, education: 1, military: 2 } as const;
+const byNewest = (a: { start: string }, b: { start: string }) => b.start.localeCompare(a.start);
+const now = withStatus
+  .filter((i) => i.status === 'current')
+  .sort((a, b) => kindOrder[a.kind] - kindOrder[b.kind] || byNewest(a, b));
+
+const sections = [
+  { id: 'now', title: 'Now', intro: 'What I am doing at the moment.', items: now, showKind: true },
+  {
+    id: 'upcoming',
+    title: 'Coming up',
+    items: withStatus.filter((i) => i.status === 'upcoming').sort(byNewest),
+    showKind: true,
+  },
+  {
+    id: 'work',
+    title: 'Previous work',
+    items: withStatus.filter((i) => i.status === 'past' && i.kind === 'work').sort(byNewest),
+  },
+  {
+    id: 'education',
+    title: 'Previous education',
+    items: withStatus.filter((i) => i.status === 'past' && i.kind === 'education').sort(byNewest),
+  },
+  {
+    id: 'military',
+    title: 'Military service',
+    intro: 'Finnish Defence Forces (national service).',
+    items: withStatus.filter((i) => i.status === 'past' && i.kind === 'military').sort(byNewest),
+  },
+].filter((section) => section.items.length > 0);
 ---
 
 <Layout
   title="Experience"
-  description="Work, education and military service timeline of Reino Anipuro."
+  description="Current work and studies, previous experience, education and military service of Reino Anipuro."
 >
   <SectionHeading
     title="Experience"
-    intro="Work, education and Finnish military service in one timeline, newest first."
+    intro="Where I work and study now, followed by earlier work, education and military service."
   />
 
-  <ol class="border-line ml-2 space-y-6 border-l" aria-label="Timeline">
-    {items.map(({ Content, ...item }) => (
-      <TimelineItem {...item}>
-        <Content />
-      </TimelineItem>
+  <div class="space-y-14">
+    {sections.map((section) => (
+      <section aria-labelledby={`${section.id}-heading`}>
+        <h2 id={`${section.id}-heading`} class="text-fg text-xl font-semibold tracking-tight">
+          {section.title}
+        </h2>
+        {section.intro && <p class="text-muted mt-1 text-sm">{section.intro}</p>}
+        <ol class="mt-5 space-y-4">
+          {section.items.map(({ Content, ...item }) => (
+            <TimelineItem {...item} showKind={section.showKind}>
+              <Content />
+            </TimelineItem>
+          ))}
+        </ol>
+      </section>
     ))}
-  </ol>
+  </div>
 </Layout>

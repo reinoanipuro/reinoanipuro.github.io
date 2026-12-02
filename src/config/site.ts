@@ -115,7 +115,7 @@ export const site = {
     { label: 'Experience', href: '/experience/' },
     { label: 'Certificates', href: '/certificates/' },
     { label: 'About', href: '/about/' },
-    { label: 'Contact', href: '/contact/' },
+    { label: 'Contact', href: '/contact/', cta: true },
   ],
 } as const;
 

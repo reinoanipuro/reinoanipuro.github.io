@@ -1,6 +1,6 @@
 ---
 import PlaceholderBadge from './PlaceholderBadge.astro';
-import { formatMonth, isUpcoming } from '../lib/dates';
+import { formatMonth } from '../lib/dates';
 
 interface Props {
   kind: 'work' | 'education' | 'military';
@@ -14,29 +14,66 @@ interface Props {
   summary: string;
   badge?: string;
   placeholder?: boolean;
+  status: 'current' | 'upcoming' | 'past';
+  /** Show "Work / Education / Military service" label (used where sections mix kinds). */
+  showKind?: boolean;
 }
 
-const { kind, title, org, orgUrl, start, end, periodLabel, location, summary, badge, placeholder } =
-  Astro.props;
+const {
+  kind,
+  title,
+  org,
+  orgUrl,
+  start,
+  end,
+  periodLabel,
+  location,
+  summary,
+  badge,
+  placeholder,
+  status,
+  showKind = false,
+} = Astro.props;
 
 const kindLabel = { work: 'Work', education: 'Education', military: 'Military service' }[kind];
-const dot = { work: 'bg-accent', education: 'bg-sage', military: 'bg-lilac' }[kind];
-const upcoming = isUpcoming(start);
+const accent = { work: 'border-l-accent', education: 'border-l-sage', military: 'border-l-lilac' }[
+  kind
+];
+const pill = 'rounded-full px-2 py-0.5 text-xs font-medium';
 ---
 
-<li class="relative pl-8">
-  <span
-    class={`border-canvas absolute top-1.5 -left-[7.5px] size-3.5 rounded-full border-2 ${dot}`}
-    aria-hidden="true"
-  ></span>
-  <div class="border-line bg-surface rounded-xl border p-5">
-    <p class="text-muted flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium tracking-wide uppercase">
-      <span>{kindLabel}</span>
-      {badge && <span class="bg-accent-soft text-fg rounded-full px-2 py-0.5">{badge}</span>}
-      {upcoming && <span class="bg-lilac/20 text-fg rounded-full px-2 py-0.5">Upcoming</span>}
-      {placeholder && <PlaceholderBadge />}
+<li
+  class:list={[
+    'border-line bg-surface rounded-xl border p-5 sm:grid sm:grid-cols-[10.5rem_1fr] sm:gap-6',
+    status === 'current' && `border-l-4 ${accent}`,
+  ]}
+>
+  <div class="text-muted mb-3 text-sm sm:mb-0">
+    <p class="text-fg font-medium">
+      {periodLabel ? (
+        periodLabel
+      ) : (
+        <>
+          <time datetime={start}>{formatMonth(start)}</time>
+          {' – '}
+          {end ? <time datetime={end}>{formatMonth(end)}</time> : 'Present'}
+        </>
+      )}
     </p>
-    <h3 class="text-fg mt-2 text-lg font-semibold">{title}</h3>
+    {location && <p class="mt-0.5">{location}</p>}
+  </div>
+
+  <div>
+    {(showKind || badge || status !== 'past' || placeholder) && (
+      <p class="mb-2 flex flex-wrap items-center gap-1.5">
+        {showKind && <span class={`${pill} bg-accent-soft text-fg`}>{kindLabel}</span>}
+        {badge && <span class={`${pill} bg-accent-soft text-fg`}>{badge}</span>}
+        {status === 'current' && <span class={`${pill} bg-sage/25 text-fg`}>Current</span>}
+        {status === 'upcoming' && <span class={`${pill} bg-lilac/25 text-fg`}>Upcoming</span>}
+        {placeholder && <PlaceholderBadge />}
+      </p>
+    )}
+    <h3 class="text-fg text-lg leading-snug font-semibold">{title}</h3>
     <p class="text-muted text-sm">
       {orgUrl ? (
         <a
@@ -48,18 +85,6 @@ const upcoming = isUpcoming(start);
         </a>
       ) : (
         org
-      )}
-      {location && <span> · {location}</span>}
-    </p>
-    <p class="text-muted mt-1 text-sm">
-      {periodLabel ? (
-        periodLabel
-      ) : (
-        <>
-          <time datetime={start}>{formatMonth(start)}</time>
-          {' – '}
-          {end ? <time datetime={end}>{formatMonth(end)}</time> : 'Present'}
-        </>
       )}
     </p>
     <p class="mt-3">{summary}</p>
