@@ -11,7 +11,7 @@ export const site = {
   location: 'Turku, Finland',
   /** One-liner used in <meta description> and the home hero. */
   description:
-    'Data Engineering & AI student at Turku University of Applied Sciences and Application Developer Trainee at Crosskey in FinTech and capital markets, aiming to specialize in AI and machine learning.',
+    'Data Engineering & AI student at Turku University of Applied Sciences and Application Developer Trainee at Crosskey, aiming to specialize in AI/ML in FinTech and Capital Markets.',
   url: 'https://reinoanipuro.github.io',
   locale: 'en',
 
@@ -19,7 +19,7 @@ export const site = {
    * Set to `true` once real content replaces the TODO placeholders. While
    * `false`, pages carry `noindex` so search engines don't index placeholders.
    */
-  indexable: false,
+  indexable: true,
 
   links: {
     github: 'https://github.com/reinoanipuro',
