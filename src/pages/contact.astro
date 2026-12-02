@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+import { site } from '../config/site';
+
+const { email, github, linkedin, cv } = site.links;
+---
+
+<Layout title="Contact" description={`Get in touch with ${site.name}.`}>
+  <SectionHeading
+    title="Contact"
+    intro="Open to internships, thesis work and interesting AI/ML conversations. The best way to reach me is below."
+  />
+
+  <ul class="max-w-xl space-y-3">
+    {email && (
+      <li class="border-line bg-surface flex items-center justify-between gap-4 rounded-xl border p-4">
+        <span class="text-muted text-sm">Email</span>
+        <a
+          href={`mailto:${email}`}
+          class="text-accent font-medium underline-offset-4 hover:underline"
+        >
+          {email}
+        </a>
+      </li>
+    )}
+    {linkedin && (
+      <li class="border-line bg-surface flex items-center justify-between gap-4 rounded-xl border p-4">
+        <span class="text-muted text-sm">LinkedIn</span>
+        <a
+          href={linkedin}
+          rel="noopener noreferrer"
+          class="text-accent font-medium underline-offset-4 hover:underline"
+        >
+          {linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
+        </a>
+      </li>
+    )}
+    <li class="border-line bg-surface flex items-center justify-between gap-4 rounded-xl border p-4">
+      <span class="text-muted text-sm">GitHub</span>
+      <a
+        href={github}
+        rel="noopener noreferrer"
+        class="text-accent font-medium underline-offset-4 hover:underline"
+      >
+        {github.replace(/^https?:\/\//, '')}
+      </a>
+    </li>
+  </ul>
+
+  {(!email || !linkedin) && (
+    <p class="bg-rose/20 mt-6 max-w-xl rounded-lg p-4 text-sm">
+      TODO (owner): add your{' '}
+      {[!email && 'email', !linkedin && 'LinkedIn URL'].filter(Boolean).join(' and ')} in{' '}
+      <code>src/config/site.ts</code>. This notice disappears once they're set.
+    </p>
+  )}
+
+  {cv && (
+    <div class="mt-8">
+      <ButtonLink href={cv} download>
+        Download CV (PDF)
+      </ButtonLink>
+    </div>
+  )}
+</Layout>

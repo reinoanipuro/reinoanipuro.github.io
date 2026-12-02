@@ -1,0 +1,62 @@
+---
+import PlaceholderBadge from './PlaceholderBadge.astro';
+import { formatMonth, isUpcoming } from '../lib/dates';
+
+interface Props {
+  kind: 'work' | 'education' | 'military';
+  title: string;
+  org: string;
+  orgUrl?: string;
+  start: string;
+  end?: string;
+  location?: string;
+  summary: string;
+  badge?: string;
+  placeholder?: boolean;
+}
+
+const { kind, title, org, orgUrl, start, end, location, summary, badge, placeholder } = Astro.props;
+
+const kindLabel = { work: 'Work', education: 'Education', military: 'Military service' }[kind];
+const dot = { work: 'bg-accent', education: 'bg-sage', military: 'bg-lilac' }[kind];
+const upcoming = isUpcoming(start);
+---
+
+<li class="relative pl-8">
+  <span
+    class={`border-canvas absolute top-1.5 -left-[7.5px] size-3.5 rounded-full border-2 ${dot}`}
+    aria-hidden="true"
+  ></span>
+  <div class="border-line bg-surface rounded-xl border p-5">
+    <p class="text-muted flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium tracking-wide uppercase">
+      <span>{kindLabel}</span>
+      {badge && <span class="bg-accent-soft text-fg rounded-full px-2 py-0.5">{badge}</span>}
+      {upcoming && <span class="bg-lilac/20 text-fg rounded-full px-2 py-0.5">Upcoming</span>}
+      {placeholder && <PlaceholderBadge />}
+    </p>
+    <h3 class="text-fg mt-2 text-lg font-semibold">{title}</h3>
+    <p class="text-muted text-sm">
+      {orgUrl ? (
+        <a
+          href={orgUrl}
+          rel="noopener noreferrer"
+          class="hover:text-fg underline-offset-4 hover:underline"
+        >
+          {org}
+        </a>
+      ) : (
+        org
+      )}
+      {location && <span> · {location}</span>}
+    </p>
+    <p class="text-muted mt-1 text-sm">
+      <time datetime={start}>{formatMonth(start)}</time>
+      {' – '}
+      {end ? <time datetime={end}>{formatMonth(end)}</time> : 'Present'}
+    </p>
+    <p class="mt-3">{summary}</p>
+    <div class="prose-body text-muted mt-3 text-sm">
+      <slot />
+    </div>
+  </div>
+</li>

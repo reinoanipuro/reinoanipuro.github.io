@@ -1,0 +1,22 @@
+---
+interface Props {
+  title: string;
+  intro?: string;
+  level?: 1 | 2;
+}
+
+const { title, intro, level = 1 } = Astro.props;
+const Tag = level === 1 ? 'h1' : 'h2';
+---
+
+<div class="mb-8 max-w-2xl">
+  <Tag
+    class:list={[
+      'text-fg font-semibold tracking-tight',
+      level === 1 ? 'text-3xl sm:text-4xl' : 'text-2xl',
+    ]}
+  >
+    {title}
+  </Tag>
+  {intro && <p class="text-muted mt-3 text-lg">{intro}</p>}
+</div>

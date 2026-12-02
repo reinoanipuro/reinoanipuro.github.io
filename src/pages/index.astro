@@ -1,10 +1,54 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { site } from '../config/site';
+
+const featured = (await getCollection('projects', ({ data }) => data.featured && !data.draft))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date))
+  .slice(0, 3);
 ---
 
-<Layout title="Reino Anipuro">
-  <main class="mx-auto max-w-3xl px-6 py-24">
-    <h1 class="text-4xl font-bold tracking-tight">Reino Anipuro</h1>
-    <p class="mt-4 text-lg text-slate-600">Portfolio coming soon.</p>
-  </main>
+<Layout>
+  <section class="from-accent/15 via-sage/10 to-lilac/15 -mx-6 rounded-2xl bg-gradient-to-br px-6 py-14 sm:mx-0 sm:px-12 sm:py-20">
+    <p class="text-accent text-sm font-medium tracking-wide uppercase">{site.tagline}</p>
+    <h1 class="text-fg mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
+      Hi, I'm {site.name}.
+    </h1>
+    <p class="text-muted mt-5 max-w-2xl text-lg">{site.description}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <ButtonLink href="/projects/">View projects</ButtonLink>
+      <ButtonLink href="/contact/" variant="secondary">
+        Get in touch
+      </ButtonLink>
+      {site.links.cv && (
+        <ButtonLink href={site.links.cv} variant="secondary" download>
+          Download CV
+        </ButtonLink>
+      )}
+    </div>
+  </section>
+
+  {featured.length > 0 && (
+    <section class="mt-16">
+      <div class="mb-8 flex items-end justify-between gap-4">
+        <SectionHeading level={2} title="Featured projects" />
+        <a
+          href="/projects/"
+          class="text-accent -mt-8 text-sm font-medium underline-offset-4 hover:underline"
+        >
+          All projects →
+        </a>
+      </div>
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {featured.map((project) => (
+          <li class="flex">
+            <ProjectCard project={project} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </Layout>

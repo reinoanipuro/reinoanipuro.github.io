@@ -1,0 +1,30 @@
+---
+import { site } from '../config/site';
+
+const year = new Date().getFullYear();
+const links = [
+  { label: 'GitHub', href: site.links.github },
+  { label: 'LinkedIn', href: site.links.linkedin },
+].filter((l): l is { label: string; href: string } => Boolean(l.href));
+---
+
+<footer class="border-line text-muted border-t">
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-6 text-sm">
+    <p>
+      © {year} {site.name}
+    </p>
+    <ul class="flex gap-4">
+      {links.map((l) => (
+        <li>
+          <a
+            href={l.href}
+            rel="noopener noreferrer"
+            class="hover:text-fg underline-offset-4 hover:underline"
+          >
+            {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</footer>

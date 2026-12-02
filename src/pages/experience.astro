@@ -1,0 +1,83 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import TimelineItem from '../components/TimelineItem.astro';
+
+const typeLabels = {
+  internship: 'Internship',
+  'summer-job': 'Summer job',
+  'part-time': 'Part-time',
+  'full-time': 'Full-time',
+} as const;
+const educationLabels = { degree: 'Degree', exchange: 'Exchange', course: 'Course' } as const;
+
+// One timeline combining work, education and military service, newest first.
+const [experience, education, military] = await Promise.all([
+  getCollection('experience'),
+  getCollection('education'),
+  getCollection('military'),
+]);
+
+const items = await Promise.all([
+  ...experience.map(async (e) => ({
+    kind: 'work' as const,
+    title: e.data.role,
+    org: e.data.organization,
+    orgUrl: e.data.url,
+    start: e.data.start,
+    end: e.data.end,
+    location: e.data.location,
+    summary: e.data.summary,
+    badge: typeLabels[e.data.type],
+    placeholder: e.data.placeholder,
+    Content: (await render(e)).Content,
+  })),
+  ...education.map(async (e) => ({
+    kind: 'education' as const,
+    title: e.data.title,
+    org: e.data.institution,
+    orgUrl: e.data.url,
+    start: e.data.start,
+    end: e.data.end,
+    location: e.data.location,
+    summary: e.data.summary,
+    badge: educationLabels[e.data.kind],
+    placeholder: e.data.placeholder,
+    Content: (await render(e)).Content,
+  })),
+  ...military.map(async (e) => ({
+    kind: 'military' as const,
+    title: e.data.role,
+    org: e.data.unit ? `${e.data.organization} · ${e.data.unit}` : e.data.organization,
+    orgUrl: undefined,
+    start: e.data.start,
+    end: e.data.end,
+    location: e.data.location,
+    summary: e.data.summary,
+    badge: 'Conscription',
+    placeholder: e.data.placeholder,
+    Content: (await render(e)).Content,
+  })),
+]);
+
+items.sort((a, b) => b.start.localeCompare(a.start));
+---
+
+<Layout
+  title="Experience"
+  description="Work, education and military service timeline of Reino Anipuro."
+>
+  <SectionHeading
+    title="Experience"
+    intro="Work, education and Finnish military service in one timeline, newest first."
+  />
+
+  <ol class="border-line ml-2 space-y-6 border-l" aria-label="Timeline">
+    {items.map(({ Content, ...item }) => (
+      <TimelineItem {...item}>
+        <Content />
+      </TimelineItem>
+    ))}
+  </ol>
+</Layout>

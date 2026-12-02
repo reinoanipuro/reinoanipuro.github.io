@@ -1,0 +1,129 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date),
+);
+
+const categories = [
+  { id: 'school', label: 'School' },
+  { id: 'hackathon', label: 'Hackathon' },
+  { id: 'personal', label: 'Personal' },
+] as const;
+
+const tags = [...new Set(projects.flatMap((p) => p.data.tags))].sort((a, b) =>
+  a.localeCompare(b, 'en', { sensitivity: 'base' }),
+);
+
+const btn =
+  'border-line text-fg hover:bg-accent-soft aria-pressed:bg-accent aria-pressed:text-canvas aria-pressed:border-accent rounded-full border px-3.5 py-1.5 text-sm transition-colors';
+---
+
+<Layout title="Projects" description="School, hackathon and personal projects by Reino Anipuro.">
+  <SectionHeading
+    title="Projects"
+    intro="School work, hackathons and things I built for myself. Filter by category or technology."
+  />
+
+  <div data-filter-root>
+    <!-- Filters need JavaScript, so they stay hidden without it and all projects are simply listed. -->
+    <div data-controls hidden class="mb-8 space-y-4">
+      <div role="group" aria-label="Filter by category" class="flex flex-wrap gap-2">
+        <button type="button" data-category-btn="all" aria-pressed="true" class={btn}>
+          All ({projects.length})
+        </button>
+        {categories.map((c) => (
+          <button type="button" data-category-btn={c.id} aria-pressed="false" class={btn}>
+            {c.label} ({projects.filter((p) => p.data.category === c.id).length})
+          </button>
+        ))}
+      </div>
+      {tags.length > 0 && (
+        <div role="group" aria-label="Filter by technology" class="flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <button type="button" data-tag-btn={tag} aria-pressed="false" class={btn}>
+              {tag}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <p data-status class="sr-only" aria-live="polite"></p>
+
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => (
+        <li class="flex" data-item>
+          <ProjectCard project={project} />
+        </li>
+      ))}
+    </ul>
+
+    <p data-empty hidden class="text-muted py-12 text-center">
+      No projects match these filters.
+    </p>
+  </div>
+</Layout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-filter-root]');
+
+  if (root) {
+    const items = [...root.querySelectorAll<HTMLElement>('[data-item]')];
+    const categoryButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-category-btn]')];
+    const tagButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-tag-btn]')];
+    const controls = root.querySelector<HTMLElement>('[data-controls]');
+    const status = root.querySelector<HTMLElement>('[data-status]');
+    const empty = root.querySelector<HTMLElement>('[data-empty]');
+
+    const params = new URLSearchParams(window.location.search);
+    const state = { category: params.get('category') ?? 'all', tag: params.get('tag') ?? '' };
+
+    const apply = () => {
+      let visible = 0;
+      for (const item of items) {
+        const card = item.querySelector<HTMLElement>('[data-project]');
+        const tags: string[] = JSON.parse(card?.dataset.tags ?? '[]');
+        const show =
+          (state.category === 'all' || card?.dataset.category === state.category) &&
+          (!state.tag || tags.includes(state.tag));
+        item.hidden = !show;
+        if (show) visible++;
+      }
+      for (const b of categoryButtons) {
+        b.setAttribute('aria-pressed', String(b.dataset.categoryBtn === state.category));
+      }
+      for (const b of tagButtons) {
+        b.setAttribute('aria-pressed', String(b.dataset.tagBtn === state.tag));
+      }
+      if (empty) empty.hidden = visible > 0;
+      if (status) status.textContent = `Showing ${visible} of ${items.length} projects`;
+
+      const next = new URLSearchParams();
+      if (state.category !== 'all') next.set('category', state.category);
+      if (state.tag) next.set('tag', state.tag);
+      const query = next.toString();
+      history.replaceState(null, '', query ? `?${query}` : window.location.pathname);
+    };
+
+    for (const b of categoryButtons) {
+      b.addEventListener('click', () => {
+        state.category = b.dataset.categoryBtn ?? 'all';
+        apply();
+      });
+    }
+    for (const b of tagButtons) {
+      b.addEventListener('click', () => {
+        // Clicking the active tag again clears it.
+        state.tag = state.tag === b.dataset.tagBtn ? '' : (b.dataset.tagBtn ?? '');
+        apply();
+      });
+    }
+
+    if (controls) controls.hidden = false;
+    apply();
+  }
+</script>

@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import PlaceholderBadge from '../components/PlaceholderBadge.astro';
+import { site } from '../config/site';
+
+const sports = (await getCollection('sports')).sort((a, b) => b.data.from - a.data.from);
+---
+
+<Layout title="About" description={`About ${site.name}: background, interests and sports.`}>
+  <SectionHeading title="About me" />
+
+  <section class="max-w-2xl space-y-4 text-lg">
+    <!-- TODO: replace with your own bio (2–3 short paragraphs: who you are, what you're aiming for, what drives you). -->
+    <p>
+      I'm {site.name}, a Data Engineering &amp; AI student at Turku University of Applied Sciences.
+      I work part-time at Crosskey and want to specialize in AI and machine learning.
+    </p>
+    <p class="text-muted">
+      <PlaceholderBadge /> TODO: replace this text with your own story: what got you into data and
+      AI, what you're working on now, and what you're looking for next.
+    </p>
+  </section>
+
+  <section class="mt-16" aria-labelledby="sports-heading">
+    <h2 id="sports-heading" class="text-fg text-2xl font-semibold tracking-tight">
+      Sports
+    </h2>
+    <p class="text-muted mt-2 max-w-2xl">
+      Sport has been a big part of my life outside of work and studies.
+    </p>
+    <ul class="mt-6 grid gap-6 sm:grid-cols-2">
+      {sports.map(({ data }) => (
+        <li class="border-line bg-surface rounded-xl border p-5">
+          <p class="text-muted text-xs font-medium tracking-wide uppercase">
+            {data.level} · {data.from}–{data.to ?? 'present'}{' '}
+            {data.placeholder && <PlaceholderBadge />}
+          </p>
+          <h3 class="text-fg mt-2 text-lg font-semibold">{data.sport}</h3>
+          <p class="text-muted mt-2 text-sm">{data.summary}</p>
+          {data.achievements.length > 0 && (
+            <ul class="mt-3 list-disc space-y-1 pl-5 text-sm">
+              {data.achievements.map((a) => (
+                <li>{a}</li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>

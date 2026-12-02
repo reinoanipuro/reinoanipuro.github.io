@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import PlaceholderBadge from '../components/PlaceholderBadge.astro';
+import { formatMonth } from '../lib/dates';
+
+const certificates = (await getCollection('certificates')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date),
+);
+---
+
+<Layout title="Certificates" description="Certificates and credentials earned by Reino Anipuro.">
+  <SectionHeading
+    title="Certificates"
+    intro="Courses and credentials, with links to verify them."
+  />
+
+  <ul class="grid gap-6 sm:grid-cols-2">
+    {certificates.map(({ data }) => (
+      <li class="border-line bg-surface flex flex-col gap-2 rounded-xl border p-5">
+        <p class="text-muted text-xs font-medium tracking-wide uppercase">
+          {data.issuer} · <time datetime={data.date}>{formatMonth(data.date)}</time>{' '}
+          {data.placeholder && <PlaceholderBadge />}
+        </p>
+        <h2 class="text-fg text-lg font-semibold">{data.title}</h2>
+        {data.skills.length > 0 && (
+          <ul class="flex flex-wrap gap-1.5" aria-label="Skills">
+            {data.skills.map((s) => (
+              <li class="bg-accent-soft text-fg rounded-md px-2 py-0.5 text-xs">{s}</li>
+            ))}
+          </ul>
+        )}
+        {(data.credentialUrl || data.pdf) && (
+          <p class="mt-auto flex gap-4 pt-2 text-sm font-medium">
+            {data.credentialUrl && (
+              <a
+                href={data.credentialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-accent underline-offset-4 hover:underline"
+                aria-label={`${data.title}: view credential (opens in new tab)`}
+              >
+                View credential ↗
+              </a>
+            )}
+            {data.pdf && (
+              <a
+                href={data.pdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-accent underline-offset-4 hover:underline"
+                aria-label={`${data.title}: certificate PDF (opens in new tab)`}
+              >
+                PDF ↗
+              </a>
+            )}
+          </p>
+        )}
+      </li>
+    ))}
+  </ul>
+</Layout>

@@ -1,0 +1,77 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import fallbackImage from '../assets/projects/_placeholder.svg';
+import PlaceholderBadge from './PlaceholderBadge.astro';
+import { formatMonth } from '../lib/dates';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, description, category, tags, image, repo, demo, date, placeholder } = project.data;
+
+const categoryLabel = { school: 'School', hackathon: 'Hackathon', personal: 'Personal' }[category];
+const dot = { school: 'bg-accent', hackathon: 'bg-lilac', personal: 'bg-sage' }[category];
+---
+
+<article
+  class="border-line bg-surface flex w-full flex-col overflow-hidden rounded-xl border"
+  data-project
+  data-category={category}
+  data-tags={JSON.stringify(tags)}
+>
+  <Image
+    src={image?.src ?? fallbackImage}
+    alt={image?.alt ?? ''}
+    width={640}
+    height={360}
+    loading="lazy"
+    class="aspect-video w-full object-cover"
+  />
+  <div class="flex flex-1 flex-col gap-3 p-5">
+    <p class="text-muted flex items-center gap-2 text-xs font-medium tracking-wide uppercase">
+      <span class={`inline-block size-2 rounded-full ${dot}`} aria-hidden="true"></span>
+      {categoryLabel}
+      <span aria-hidden="true">·</span>
+      <time datetime={date}>{formatMonth(date)}</time>
+      {placeholder && <PlaceholderBadge />}
+    </p>
+    <h3 class="text-fg text-lg font-semibold">{title}</h3>
+    <p class="text-muted text-sm">{description}</p>
+    {tags.length > 0 && (
+      <ul class="flex flex-wrap gap-1.5" aria-label="Technologies">
+        {tags.map((tag) => (
+          <li class="bg-accent-soft text-fg rounded-md px-2 py-0.5 text-xs">{tag}</li>
+        ))}
+      </ul>
+    )}
+    {(repo || demo) && (
+      <p class="mt-auto flex gap-4 pt-2 text-sm font-medium">
+        {repo && (
+          <a
+            href={repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-accent underline-offset-4 hover:underline"
+            aria-label={`${title}: source code on GitHub (opens in new tab)`}
+          >
+            Code ↗
+          </a>
+        )}
+        {demo && (
+          <a
+            href={demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-accent underline-offset-4 hover:underline"
+            aria-label={`${title}: live demo (opens in new tab)`}
+          >
+            Live demo ↗
+          </a>
+        )}
+      </p>
+    )}
+  </div>
+</article>
