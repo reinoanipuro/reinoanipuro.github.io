@@ -1,1 +1,110 @@
 @import 'tailwindcss';
+
+/*
+ * Design tokens.
+ * Palette is inspired by a soft blue → sage → silver gradient with a faint
+ * lilac/rose highlight. Components use semantic names (bg-canvas, text-fg,
+ * text-accent, ...) so light/dark themes only need to change the values here.
+ * Dark mode: follows the OS by default; `data-theme="light|dark"` on <html>
+ * overrides it (used by the theme toggle added in Phase 3).
+ */
+:root {
+  --canvas: #f4f7f7;
+  --surface: #ffffff;
+  --fg: #14212b;
+  --muted: #4a5d6a;
+  --line: #d3dce1;
+  --accent: #1b6a9c;
+  --accent-soft: #e2eef5;
+  --sage: #5f807d;
+  --lilac: #7d77a0;
+  --rose: #b98a8a;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --canvas: #0d1a21;
+    --surface: #14242d;
+    --fg: #e8eff2;
+    --muted: #9fb2bd;
+    --line: #263945;
+    --accent: #6cb4e0;
+    --accent-soft: #17303f;
+    --sage: #8fb3af;
+    --lilac: #aaa5cc;
+    --rose: #d4a9a9;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --canvas: #0d1a21;
+  --surface: #14242d;
+  --fg: #e8eff2;
+  --muted: #9fb2bd;
+  --line: #263945;
+  --accent: #6cb4e0;
+  --accent-soft: #17303f;
+  --sage: #8fb3af;
+  --lilac: #aaa5cc;
+  --rose: #d4a9a9;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-sage: var(--sage);
+  --color-lilac: var(--lilac);
+  --color-rose: var(--rose);
+}
+
+/* Styles for rendered Markdown bodies (experience, education, military, ...). */
+@layer components {
+  .prose-body > * + * {
+    margin-top: 0.75rem;
+  }
+  .prose-body ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .prose-body ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  .prose-body strong {
+    color: var(--fg);
+    font-weight: 600;
+  }
+  .prose-body a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background-color: var(--canvas);
+    color: var(--fg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
