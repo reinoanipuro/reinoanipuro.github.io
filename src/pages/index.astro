@@ -16,7 +16,7 @@ const featured = (await getCollection('projects', ({ data }) => data.featured &&
 <Layout>
   <section class="from-accent/15 via-sage/10 to-lilac/15 -mx-6 flex flex-col-reverse gap-8 rounded-2xl bg-gradient-to-br px-6 py-14 sm:mx-0 sm:flex-row sm:items-center sm:justify-between sm:px-12 sm:py-20">
     <div>
-      <p class="text-accent text-sm font-medium tracking-wide uppercase">{site.tagline}</p>
+      <p class="text-accent text-sm font-medium tracking-wide uppercase">{site.location}</p>
       <h1 class="text-fg mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
         Hi, I'm {site.name}.
       </h1>
@@ -51,7 +51,7 @@ const featured = (await getCollection('projects', ({ data }) => data.featured &&
         <SectionHeading level={2} title="Featured projects" />
         <a
           href="/projects/"
-          class="text-accent -mt-8 text-sm font-medium underline-offset-4 hover:underline"
+          class="text-accent -mt-8 py-1 text-sm font-medium underline-offset-4 hover:underline"
         >
           All projects →
         </a>

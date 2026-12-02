@@ -44,10 +44,10 @@ const certificates = (await getCollection('certificates')).sort((a, b) =>
                 href={data.credentialUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-accent underline-offset-4 hover:underline"
+                class="text-accent inline-block py-1 underline-offset-4 hover:underline"
                 aria-label={`${data.title}: view credential (opens in new tab)`}
               >
-                View credential ↗
+                View credential ↗︎
               </a>
             )}
             {data.pdf && (
@@ -55,10 +55,10 @@ const certificates = (await getCollection('certificates')).sort((a, b) =>
                 href={data.pdf}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-accent underline-offset-4 hover:underline"
+                class="text-accent inline-block py-1 underline-offset-4 hover:underline"
                 aria-label={`${data.title}: certificate PDF (opens in new tab)`}
               >
-                PDF ↗
+                PDF ↗︎
               </a>
             )}
           </p>

@@ -62,7 +62,7 @@ const imgClass = `aspect-video w-full ${fit === 'contain' ? 'bg-accent-soft obje
       <button
         type="button"
         data-prev
-        aria-label="Previous image"
+        aria-label={`Previous image of ${title}`}
         class="bg-canvas/80 text-fg hover:bg-canvas absolute top-1/2 left-2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full backdrop-blur"
       >
         <span aria-hidden="true">‹</span>
@@ -70,7 +70,7 @@ const imgClass = `aspect-video w-full ${fit === 'contain' ? 'bg-accent-soft obje
       <button
         type="button"
         data-next
-        aria-label="Next image"
+        aria-label={`Next image of ${title}`}
         class="bg-canvas/80 text-fg hover:bg-canvas absolute top-1/2 right-2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full backdrop-blur"
       >
         <span aria-hidden="true">›</span>

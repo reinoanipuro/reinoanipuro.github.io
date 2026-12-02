@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+---
+
+<Layout title="Page not found" description="This page does not exist.">
+  <h1 class="text-fg text-3xl font-semibold tracking-tight sm:text-4xl">Page not found</h1>
+  <p class="text-muted mt-4 max-w-xl text-lg">
+    There is nothing at this address. It may have moved, or the link may be mistyped.
+  </p>
+  <div class="mt-8 flex flex-wrap gap-3">
+    <ButtonLink href="/">Back to home</ButtonLink>
+    <ButtonLink href="/projects/" variant="secondary">
+      See projects
+    </ButtonLink>
+  </div>
+</Layout>

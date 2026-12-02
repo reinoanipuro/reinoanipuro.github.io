@@ -14,9 +14,15 @@ const categories = [
   { id: 'personal', label: 'Personal' },
 ] as const;
 
-const tags = [...new Set(projects.flatMap((p) => p.data.tags))].sort((a, b) =>
-  a.localeCompare(b, 'en', { sensitivity: 'base' }),
-);
+// Only offer tags that can actually narrow the list (used by at least two projects).
+const tagCounts = new Map<string, number>();
+for (const tag of projects.flatMap((p) => p.data.tags)) {
+  tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+}
+const tags = [...tagCounts]
+  .filter(([, count]) => count >= 2)
+  .map(([tag]) => tag)
+  .sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
 
 const btn =
   'border-line text-fg hover:bg-accent-soft aria-pressed:bg-accent aria-pressed:text-canvas aria-pressed:border-accent rounded-full border px-3.5 py-1.5 text-sm transition-colors';
